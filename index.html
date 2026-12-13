@@ -261,7 +261,7 @@
 
             <p id="pin-error-msg" class="text-xs font-bold text-rose-600 min-h-[18px]"></p>
 
-            <!-- Input PIN (Mendukung Keyboard & Keypad Layar Sentuh) -->
+            <!-- Input PIN -->
             <div class="max-w-[230px] mx-auto">
                 <input type="password" id="pin-input-field" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"
                     placeholder="••••••" oninput="onPinInput(this.value)" onkeydown="if(event.key==='Enter') verifyPin()"
@@ -518,7 +518,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Kolom Kiri (7 Kolom): Daftar Absensi Siswa (Sesuai Lampiran ABSEN MURID) -->
+                <!-- Kolom Kiri (7 Kolom): Daftar Absensi Siswa -->
                 <div id="panel-sesi-absen" class="lg:col-span-7 bg-[#1e293b] text-slate-100 rounded-2xl border border-slate-700 shadow-lg overflow-hidden flex flex-col">
                     <!-- Header ABSEN MURID -->
                     <div class="p-4 sm:px-5 border-b border-slate-700/80 flex items-center justify-between gap-3 bg-[#172131]">
@@ -701,7 +701,7 @@
                     </div>
                 </div>
 
-                <!-- Preview 1: Daftar Hadir Siswa (Sesuai Lampiran PDF) -->
+                <!-- Preview 1: Daftar Hadir Siswa -->
                 <div>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                         <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
@@ -796,7 +796,7 @@
                     </div>
                 </div>
 
-                <!-- Preview 2: Tabel Rekap Jurnal Mengajar (Sesuai Lampiran Jurnal_SMKN1_Mondokan) -->
+                <!-- Preview 2: Tabel Rekap Jurnal Mengajar -->
                 <div>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                         <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
@@ -821,7 +821,7 @@
                         </div>
                     </div>
 
-                    <!-- Lembar Jurnal Mengajar Resmi (Sesuai Lampiran PDF) -->
+                    <!-- Lembar Jurnal Mengajar Resmi -->
                     <div id="printable-jurnal-mengajar" class="overflow-x-auto border border-slate-300 rounded-xl bg-white p-4 sm:p-6 shadow-xs text-slate-900">
                         <div class="flex items-center justify-center gap-3 mb-4">
                             <img id="jm-preview-logo" src="" alt="Logo Sekolah" class="hidden h-11 w-11 object-contain">
@@ -862,7 +862,7 @@
                             </div>
                         </div>
 
-                        <!-- Tabel Jurnal Mengajar (8 Kolom Sesuai Lampiran) -->
+                        <!-- Tabel Jurnal Mengajar (8 Kolom) -->
                         <table class="w-full min-w-[920px] border-collapse border border-slate-800 text-[11px] sm:text-xs">
                             <thead class="bg-slate-100 text-slate-900 font-bold text-center">
                                 <tr>
@@ -881,7 +881,7 @@
                             </tbody>
                         </table>
 
-                        <!-- Tanda Tangan Guru (Pojok Kanan Bawah) -->
+                        <!-- Tanda Tangan Guru -->
                         <div class="mt-6 flex justify-end pr-4 sm:pr-12 text-xs">
                             <div class="text-left min-w-[220px]">
                                 <div id="jm-view-tempat-tanggal">Sragen, 14 Desember 2026</div>
@@ -991,7 +991,7 @@
                             <i data-lucide="cloud" class="w-5 h-5 text-sky-600"></i>
                             Koneksi Database Google Spreadsheet (Web Browser)
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Tempelkan <strong>URL Web App</strong> dari Google Apps Script (<code>https://script.google.com/macros/s/.../exec</code>) agar data di browser otomatis tersinkron ke Spreadsheet.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">URL Web App Google Apps Script sudah tertanam permanen sehingga data otomatis tersinkron ke Spreadsheet saat dibuka di browser.</p>
                     </div>
                 </div>
                 <form onsubmit="simpanGasWebAppUrl(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
@@ -1004,16 +1004,22 @@
                         <button type="submit" class="flex-1 py-2.5 px-4 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition-all">
                             Hubungkan & Sync
                         </button>
+                        <button type="button" onclick="forcePushToGoogleSheets()" title="Kirim Data Sekarang ke Spreadsheet" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all">
+                            Kirim Data
+                        </button>
                         <button type="button" onclick="resetDefaultGasWebAppUrl()" title="Kembalikan ke URL Default" class="py-2.5 px-3 bg-slate-100 hover:bg-sky-100 text-slate-600 hover:text-sky-700 font-bold text-xs rounded-xl border border-slate-200 transition-all">
                             Default
                         </button>
                     </div>
                 </form>
+                <p id="gas-sync-detail-msg" class="text-[11px] font-semibold text-slate-500 mt-2.5">
+                    Status Koneksi: <span id="gas-detail-status">Menunggu sinkronisasi...</span>
+                </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 
-                <!-- Form Tambah Jadwal Mengajar (Terintegrasi langsung ke Matriks Jam 1-10) -->
+                <!-- Form Tambah Jadwal Mengajar -->
                 <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
                     <div class="border-b border-slate-100 pb-4">
                         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -1183,7 +1189,7 @@
                         </button>
                     </form>
 
-                    <!-- Import Massal via Template Excel (Sheet per Kelas) -->
+                    <!-- Import Massal via Template Excel -->
                     <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
                             <div>
@@ -1229,10 +1235,10 @@
         </p>
     </footer>
 
-    <!-- Toast Notification Container (Pengganti alert()) -->
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Custom Confirmation Modal (Pengganti confirm()) -->
+    <!-- Custom Confirmation Modal -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <div class="flex items-center gap-3 text-rose-600">
@@ -1249,7 +1255,7 @@
         </div>
     </div>
 
-    <!-- Modal Preview Dokumen (Daftar Hadir / Jurnal Mengajar) -->
+    <!-- Modal Preview Dokumen -->
     <div id="preview-rekap-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-6">
         <div class="bg-white rounded-2xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
@@ -1282,7 +1288,7 @@
         </div>
     </div>
 
-    <!-- Modal Pilihan Menu Saat Klik Blok Jadwal (Isi Absen Siswa / Isi Jurnal) -->
+    <!-- Modal Pilihan Menu Saat Klik Blok Jadwal -->
     <div id="jadwal-action-modal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5">
             <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
@@ -1674,7 +1680,6 @@
             const sessionKey = `${activeJadwal.id}_${tanggal}`;
             const existing = appData.sesiRecords?.[sessionKey];
 
-            // Simpan atau perbarui absensi langsung meski jurnal belum diisi
             const existingClassRecords = Object.values(appData.sesiRecords || {}).filter(r => r.kelas === activeJadwal.kelas);
             const pertemuan = parseInt(document.getElementById('jurnal-pertemuan').value, 10) || (existing ? existing.pertemuan : existingClassRecords.length + 1);
 
@@ -1747,127 +1752,152 @@
 
         function simpanGasWebAppUrl(e) {
             e.preventDefault();
-            const urlVal = (document.getElementById('input-gas-webapp-url')?.value || '').trim() || DEFAULT_GAS_WEBAPP_URL;
-            if (!urlVal.startsWith('https://script.google.com/')) {
-                showToast('URL harus berawalan https://script.google.com/...', 'error');
+            const input = document.getElementById('input-gas-webapp-url');
+            const url = (input?.value || '').trim();
+            if (!url) {
+                showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.', 'error');
                 return;
             }
             try {
-                localStorage.setItem(GAS_URL_STORAGE_KEY, urlVal);
+                localStorage.setItem(GAS_URL_STORAGE_KEY, url);
             } catch (err) {}
-
-            const input = document.getElementById('input-gas-webapp-url');
-            if (input) input.value = urlVal;
-
-            showToast('Menghubungkan ke Google Spreadsheet...', 'info');
+            showToast('URL Web App disimpan. Menyinkronkan data...');
             pullFromGoogleSheets(() => {
-                updateStats();
-                populateClassDropdowns();
-                renderWeeklySchedule();
-                updateLockScreenIdentity();
-                document.getElementById('input-nama-guru').value = appData.profil?.namaGuru || '';
-                document.getElementById('input-nip-guru').value = appData.profil?.nipGuru || '';
-                document.getElementById('input-nama-sekolah').value = appData.profil?.namaSekolah || '';
-                updateLogoProfilUI();
-                renderManageJadwalList();
-                renderManageSiswaList();
-                showToast('Berhasil terhubung & sinkron dengan Google Spreadsheet!');
+                syncToGoogleSheets(true);
             });
         }
 
         function resetDefaultGasWebAppUrl() {
             try {
-                localStorage.setItem(GAS_URL_STORAGE_KEY, DEFAULT_GAS_WEBAPP_URL);
-            } catch (e) {}
+                localStorage.removeItem(GAS_URL_STORAGE_KEY);
+            } catch (err) {}
             const input = document.getElementById('input-gas-webapp-url');
             if (input) input.value = DEFAULT_GAS_WEBAPP_URL;
-            showToast('URL Web App dikembalikan ke endpoint permanen default.', 'info');
-            pullFromGoogleSheets(() => {
-                updateStats();
-                populateClassDropdowns();
-                renderWeeklySchedule();
-                updateLockScreenIdentity();
-            });
+            showToast('URL Web App dikembalikan ke default.', 'info');
+            pullFromGoogleSheets();
         }
 
-        function hapusGasWebAppUrl() {
-            try {
-                localStorage.removeItem(GAS_URL_STORAGE_KEY);
-            } catch (e) {}
-            const input = document.getElementById('input-gas-webapp-url');
-            if (input) input.value = getGasWebAppUrl();
-            if (getGasWebAppUrl()) {
-                setSyncIndicator('synced', 'Default Aktif');
-                showToast('Kembali menggunakan URL Web App permanen dari kode.', 'info');
-            } else {
-                setSyncIndicator('local', 'Lokal');
-                showToast('Koneksi Spreadsheet diputus. Data disimpan secara lokal.', 'info');
-            }
-        }
-
-        function setSyncIndicator(state, text) {
+        function setSyncIndicator(state, text, detailMessage) {
             const dot = document.getElementById('sync-status-dot');
             const label = document.getElementById('sync-status-text');
-            if (!dot || !label) return;
-            label.textContent = text;
-            dot.className = 'w-2 h-2 rounded-full ' + (
-                state === 'syncing' ? 'bg-amber-500 animate-pulse' :
-                state === 'synced' ? 'bg-emerald-500' :
-                state === 'error' ? 'bg-rose-500' : 'bg-slate-400'
-            );
+            const detailEl = document.getElementById('gas-detail-status');
+            if (label) label.textContent = text;
+            if (dot) {
+                dot.className = 'w-2 h-2 rounded-full ' + (
+                    state === 'syncing' ? 'bg-amber-500 animate-pulse' :
+                    state === 'synced' ? 'bg-emerald-500' :
+                    state === 'error' ? 'bg-rose-500' : 'bg-slate-400'
+                );
+            }
+            if (detailEl) {
+                detailEl.textContent = detailMessage || text;
+                detailEl.className = state === 'synced' ? 'text-emerald-600 font-bold' :
+                                     state === 'error' ? 'text-rose-600 font-bold' : 'text-slate-600 font-semibold';
+            }
         }
 
-        function syncToGoogleSheets() {
+        function forcePushToGoogleSheets() {
+            showToast('Mengirim seluruh data ke Google Spreadsheet...', 'info');
+            syncToGoogleSheets(true);
+        }
+
+        function syncToGoogleSheets(isManual = false) {
             const webAppUrl = getGasWebAppUrl();
             if (!isGoogleAppsScriptEnv && !webAppUrl) {
-                setSyncIndicator('local', 'Lokal');
+                setSyncIndicator('local', 'Lokal', 'URL Web App belum diatur.');
                 return;
             }
-            setSyncIndicator('syncing', 'Menyimpan...');
+            setSyncIndicator('syncing', 'Menyimpan...', 'Sedang mengirim data ke Google Spreadsheet...');
             clearTimeout(syncTimer);
             syncTimer = setTimeout(() => {
                 if (isGoogleAppsScriptEnv) {
                     google.script.run
                         .withSuccessHandler(res => {
                             if (res && res.status === 'ok') {
-                                setSyncIndicator('synced', 'Tersinkron');
+                                setSyncIndicator('synced', 'Tersinkron', `Tersimpan di Spreadsheet (${res.syncedAt || 'baru saja'})`);
+                                if (isManual) showToast('Data berhasil tersimpan di Google Spreadsheet!');
                             } else {
-                                setSyncIndicator('local', 'Lokal');
+                                setSyncIndicator('error', 'Gagal Sync', res?.message || 'Gagal menulis ke Spreadsheet.');
+                                if (isManual) showToast('Gagal menyimpan ke Spreadsheet: ' + (res?.message || ''), 'error');
                             }
                         })
-                        .withFailureHandler(() => {
-                            setSyncIndicator('local', 'Lokal');
+                        .withFailureHandler(err => {
+                            setSyncIndicator('error', 'Gagal Sync', String(err));
                         })
                         .syncAllDataToSheet(appData);
                 } else if (webAppUrl) {
+                    const bodyStr = JSON.stringify({ action: 'syncAll', data: appData });
                     fetch(webAppUrl, {
                         method: 'POST',
                         mode: 'cors',
                         redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'syncAll', data: appData })
+                        body: bodyStr
                     })
-                        .then(r => r.json())
-                        .then(res => {
+                        .then(r => r.text())
+                        .then(txt => {
+                            let res = null;
+                            try { res = JSON.parse(txt); } catch (e) {}
                             if (res && res.status === 'ok') {
-                                setSyncIndicator('synced', 'Tersinkron');
+                                setSyncIndicator('synced', 'Tersinkron', `Tersimpan di Spreadsheet (${res.syncedAt || 'baru saja'})`);
+                                if (isManual) showToast('Data berhasil tersimpan di Google Spreadsheet!');
+                            } else if (res && res.status === 'error') {
+                                setSyncIndicator('error', 'Error Script', res.message);
+                                if (isManual) showToast('Error Spreadsheet: ' + res.message, 'error');
                             } else {
-                                setSyncIndicator('local', 'Lokal');
+                                setSyncIndicator('synced', 'Terkirim', 'Data terkirim ke endpoint Google Apps Script.');
+                                if (isManual) showToast('Data terkirim ke Google Spreadsheet!');
                             }
                         })
                         .catch(() => {
-                            // Fallback mode no-cors jika lingkungan sandbox/browser memblokir pembacaan respons redirect GAS
+                            // Fallback mode no-cors ketika dibuka dari file:// atau domain lokal
                             fetch(webAppUrl, {
                                 method: 'POST',
                                 mode: 'no-cors',
                                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                                body: JSON.stringify({ action: 'syncAll', data: appData })
+                                body: bodyStr
                             })
-                                .then(() => setSyncIndicator('synced', 'Terkirim'))
-                                .catch(() => setSyncIndicator('local', 'Lokal (Offline)'));
+                                .then(() => {
+                                    setSyncIndicator('synced', 'Terkirim', 'Data terkirim ke Spreadsheet (mode lintas-domain).');
+                                    if (isManual) showToast('Data terkirim ke Spreadsheet! Cek sheet Anda.');
+                                })
+                                .catch(() => {
+                                    setSyncIndicator('local', 'Offline', 'Tidak dapat menjangkau Google Apps Script (periksa koneksi / izin deploy Anyone).');
+                                    if (isManual) showToast('Gagal terhubung ke internet / Apps Script.', 'error');
+                                });
                         });
                 }
-            }, 400);
+            }, isManual ? 50 : 300);
+        }
+
+        function loadJsonpFromGas(url) {
+            return new Promise((resolve, reject) => {
+                const cbName = 'gasJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('JSONP timeout'));
+                }, 10000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = function (resp) {
+                    cleanup();
+                    resolve(resp);
+                };
+
+                const sep = url.includes('?') ? '&' : '?';
+                script.src = `${url}${sep}action=getData&callback=${cbName}&_t=${Date.now()}`;
+                script.onerror = function () {
+                    cleanup();
+                    reject(new Error('JSONP script error'));
+                };
+                document.body.appendChild(script);
+            });
         }
 
         function applyLoadedServerData(serverData) {
@@ -1897,26 +1927,26 @@
         function pullFromGoogleSheets(onDone) {
             const webAppUrl = getGasWebAppUrl();
             if (!isGoogleAppsScriptEnv && !webAppUrl) {
-                setSyncIndicator('local', 'Lokal');
+                setSyncIndicator('local', 'Lokal', 'URL Web App belum diatur.');
                 if (typeof onDone === 'function') onDone();
                 return;
             }
-            setSyncIndicator('syncing', 'Memuat Sheet...');
+            setSyncIndicator('syncing', 'Memuat Sheet...', 'Mengambil data terbaru dari Spreadsheet...');
             if (isGoogleAppsScriptEnv) {
                 google.script.run
                     .withSuccessHandler(serverData => {
                         applyLoadedServerData(serverData);
-                        setSyncIndicator('synced', 'Tersinkron');
+                        setSyncIndicator('synced', 'Tersinkron', 'Terhubung langsung ke Google Spreadsheet.');
                         if (typeof onDone === 'function') onDone();
                     })
                     .withFailureHandler(() => {
-                        setSyncIndicator('local', 'Lokal');
+                        setSyncIndicator('local', 'Lokal', 'Gagal membaca dari Spreadsheet.');
                         if (typeof onDone === 'function') onDone();
                     })
                     .getAllDataFromSheet();
             } else if (webAppUrl) {
                 const sep = webAppUrl.includes('?') ? '&' : '?';
-                fetch(`${webAppUrl}${sep}action=getData`, {
+                fetch(`${webAppUrl}${sep}action=getData&_t=${Date.now()}`, {
                     method: 'GET',
                     mode: 'cors',
                     redirect: 'follow'
@@ -1925,16 +1955,25 @@
                     .then(res => {
                         if (res && res.status === 'ok' && res.data) {
                             applyLoadedServerData(res.data);
-                            setSyncIndicator('synced', 'Tersinkron');
+                            setSyncIndicator('synced', 'Tersinkron', 'Terhubung ke Google Spreadsheet.');
                         } else {
-                            setSyncIndicator('local', 'Lokal');
+                            setSyncIndicator('local', 'Lokal', 'Respons server tidak valid.');
                         }
                         if (typeof onDone === 'function') onDone();
                     })
                     .catch(() => {
-                        // Tangani dengan aman tanpa error konsol saat dibuka di sandbox preview atau offline
-                        setSyncIndicator('local', 'Lokal (Offline)');
-                        if (typeof onDone === 'function') onDone();
+                        loadJsonpFromGas(webAppUrl)
+                            .then(res => {
+                                if (res && res.status === 'ok' && res.data) {
+                                    applyLoadedServerData(res.data);
+                                    setSyncIndicator('synced', 'Tersinkron', 'Terhubung ke Google Spreadsheet (JSONP).');
+                                }
+                                if (typeof onDone === 'function') onDone();
+                            })
+                            .catch(() => {
+                                setSyncIndicator('local', 'Lokal (Offline)', 'Pastikan Web App di-deploy ulang dengan akses "Anyone" (Siapa saja).');
+                                if (typeof onDone === 'function') onDone();
+                            });
                     });
             }
         }
@@ -2110,7 +2149,6 @@
                 const tr = document.createElement('tr');
                 tr.className = 'h-20 sm:h-24';
 
-                // Kolom Nama Hari Singkat (Se, Se, Ra, Ka, Ju)
                 const tdDay = document.createElement('td');
                 tdDay.className = 'border border-slate-800 dark:border-slate-600 text-2xl sm:text-3xl font-normal text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900/70 select-none';
                 tdDay.textContent = dayObj.short;
@@ -2231,13 +2269,11 @@
             const existingRecord = appData.sesiRecords?.[sessionKey];
             const siswaList = appData.siswaPerKelas?.[activeJadwal.kelas] || [];
 
-            // Default semua isian absensi = 'H'
             currentAttendanceDraft = {};
             siswaList.forEach(s => {
                 currentAttendanceDraft[s.nis] = existingRecord?.absensi?.[s.nis] || 'H';
             });
 
-            // Hitung pertemuan ke- otomatis
             const existingClassRecords = Object.values(appData.sesiRecords || {}).filter(r => r.kelas === activeJadwal.kelas);
             const defaultPertemuan = existingRecord ? existingRecord.pertemuan : (existingClassRecords.length + 1);
 
@@ -2313,7 +2349,6 @@
 
         function toggleStudentStatus(nis, targetStatus) {
             const current = currentAttendanceDraft[nis] || 'H';
-            // Jika tombol S/I/A yang sama diketuk kembali, kembalikan ke default 'H' (Hadir)
             currentAttendanceDraft[nis] = (current === targetStatus) ? 'H' : targetStatus;
             renderAttendanceList();
         }
@@ -2503,7 +2538,6 @@
             }
             const tempatTanggalVal = tempatTanggalInput?.value || `Sragen, ${formatTanggalIndo(getTodayISO())}`;
 
-            // Kop & Logo Daftar Hadir + Jurnal
             document.getElementById('dh-preview-sekolah').textContent = sekolahName.toUpperCase();
             document.getElementById('dh-preview-tapel').textContent = `TAHUN PELAJARAN ${tapelVal}`;
             const logoSrc = appData.profil?.logoSekolah || '';
@@ -2518,7 +2552,6 @@
                 jmLogoEl.classList.toggle('hidden', !logoSrc);
             }
 
-            // Ambil sesi mengajar untuk kelas terpilih, urutkan tanggal/pertemuan
             const classSessions = Object.values(appData.sesiRecords || {})
                 .filter(r => r.kelas === kelas)
                 .sort((a, b) => (a.pertemuan - b.pertemuan) || a.tanggal.localeCompare(b.tanggal));
@@ -2530,7 +2563,6 @@
             ])).filter(Boolean);
             const mapelText = mapelList.join(', ') || '-';
 
-            // Isi Identitas Daftar Hadir
             document.getElementById('dh-view-bidang').textContent = bidangVal;
             document.getElementById('dh-view-program').textContent = programVal;
             document.getElementById('dh-view-mapel').textContent = mapelText;
@@ -2540,7 +2572,6 @@
             document.getElementById('dh-view-nama-guru').textContent = namaGuru;
             document.getElementById('dh-view-nip-guru').textContent = nipGuru ? `NIP. ${nipGuru}` : '';
 
-            // Render Header Matriks Pertemuan 1 - 20
             const theadAbsensi = document.getElementById('thead-rekap-absensi');
             let colPertemuanHeader = '';
             let colTanggalHeader = '';
@@ -2572,7 +2603,6 @@
                 </tr>
             `;
 
-            // Render Baris Siswa pada Matriks Daftar Hadir
             const tbodyAbsensi = document.getElementById('tbody-rekap-absensi');
             const siswaList = appData.siswaPerKelas?.[kelas] || [];
 
@@ -2617,7 +2647,6 @@
                 }).join('');
             }
 
-            // Render Kop & Tabel Jurnal Mengajar
             const periodeVal = document.getElementById('jm-periode')?.value || 'Semester Ganjil';
             const ruangVal = document.getElementById('jm-ruang')?.value.trim() || '';
             const mapelHeaderOverride = document.getElementById('jm-mapel-header')?.value.trim();
@@ -2750,7 +2779,6 @@
             if (nipGuru) aoa.push([...Array(21).fill(''), `NIP. ${nipGuru}`]);
 
             const ws = XLSX.utils.aoa_to_sheet(aoa);
-            // Atur ukuran kertas A4 (9) & orientasi Portrait (1) serta Fit to 1 Page Wide
             ws['!pageSetup'] = { paperSize: 9, orientation: 'portrait', fitToWidth: 1, fitToHeight: 0 };
             ws['!margins'] = { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 };
             ws['!cols'] = [
@@ -2834,7 +2862,6 @@
             if (nipGuru && nipGuru !== '-') aoa.push(['', '', '', '', '', '', `NIP. ${nipGuru}`]);
 
             const ws = XLSX.utils.aoa_to_sheet(aoa);
-            // Atur ukuran kertas A4 (9) & orientasi Landscape (2) serta Fit to 1 Page Wide
             ws['!pageSetup'] = { paperSize: 9, orientation: 'landscape', fitToWidth: 1, fitToHeight: 0 };
             ws['!margins'] = { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 };
             ws['!cols'] = [
@@ -3161,7 +3188,6 @@
                     existingSiswa.forEach((s, idx) => {
                         rows.push([idx + 1, s.nis || '', s.nama || '']);
                     });
-                    // Tambahkan baris nomor otomatis hingga 40 agar guru tinggal mengisi NIS & Nama
                     for (let i = existingSiswa.length + 1; i <= 40; i++) {
                         rows.push([i, '', '']);
                     }
@@ -3220,10 +3246,8 @@
                         const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
                         if (!rows || rows.length <= 1) return;
 
-                        // Cocokkan nama sheet ke nama kelas asli (atau buat baru jika belum ada)
                         const matchedClass = classLookup[sheetName.trim().toLowerCase()] || sheetName.trim().toUpperCase();
 
-                        // Deteksi indeks kolom No, NIS, Nama pada baris header (baris pertama yang berisi teks)
                         let headerRowIdx = 0;
                         let colNis = 1;
                         let colNama = 2;
